@@ -20,6 +20,8 @@ namespace CollegeFootballData.Models
 #else
         public global::CollegeFootballData.Models.PlayerGamePredictedPointsAdded_averagePPA AveragePPA { get; set; }
 #endif
+        /// <summary>The gameId property</summary>
+        public int? GameId { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -85,6 +87,7 @@ namespace CollegeFootballData.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "averagePPA", n => { AveragePPA = n.GetObjectValue<global::CollegeFootballData.Models.PlayerGamePredictedPointsAdded_averagePPA>(global::CollegeFootballData.Models.PlayerGamePredictedPointsAdded_averagePPA.CreateFromDiscriminatorValue); } },
+                { "gameId", n => { GameId = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "opponent", n => { Opponent = n.GetStringValue(); } },
@@ -103,6 +106,7 @@ namespace CollegeFootballData.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::CollegeFootballData.Models.PlayerGamePredictedPointsAdded_averagePPA>("averagePPA", AveragePPA);
+            writer.WriteIntValue("gameId", GameId);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("opponent", Opponent);
